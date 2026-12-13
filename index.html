@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos para inmobiliarias · Propuesta</title>
+<meta name="description" content="Propuesta de videos de propiedades para inmobiliarias: 4 planes, 2 formatos, un solo precio por plan.">
+<meta name="theme-color" content="#09090B">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <span class="mark"><i></i>Videos de propiedades</span>
+    <span class="demo">Vista de ejemplo</span>
+  </div>
+</header>
+
+<main class="wrap app ambient">
+
+  <ol class="progress" aria-label="Pasos del pedido">
+    <li data-p="1" class="is-now"><span>1</span>Plan</li>
+    <li data-p="2"><span>2</span>Formato</li>
+    <li data-p="3"><span>3</span>Material</li>
+    <li data-p="4"><span>4</span>Resumen</li>
+  </ol>
+
+  <!-- PASO 1 -->
+  <section class="step" data-step="1" aria-labelledby="h1">
+    <p class="eyebrow">Paso 1</p>
+    <h2 class="title" id="h1" tabindex="-1">Elegí tu <em class="figure">plan</em></h2>
+    <p class="hint">Misma calidad en todos. Cambia solo la duración.</p>
+
+    <fieldset class="cards plans" id="plans"></fieldset>
+  </section>
+
+  <!-- PASO 2 -->
+  <section class="step" data-step="2" aria-labelledby="h2" hidden>
+    <p class="eyebrow">Paso 2</p>
+    <h2 class="title" id="h2" tabindex="-1">Elegí el <em class="figure">formato</em></h2>
+    <p class="hint">Mismo precio en los dos.</p>
+
+    <fieldset class="cards formats">
+      <legend class="sr">Formato del video</legend>
+
+      <label class="card">
+        <input type="radio" name="formato" value="con">
+        <span class="card__in">
+          <span class="chosen">Elegido</span>
+          <span class="card__name">Con avatar</span>
+          <span class="card__dur">El avatar abre y cierra el video.</span>
+          <span class="tl" aria-hidden="true">
+            <b class="av">Gancho<br><small>avatar</small></b>
+            <b class="bd">Cuerpo<br><small>la propiedad</small></b>
+            <b class="av">Cierre<br><small>avatar</small></b>
+          </span>
+          <ul>
+            <li>El avatar aparece en el gancho y en el cierre.</li>
+            <li>El cuerpo muestra la propiedad, sin avatar.</li>
+          </ul>
+        </span>
+      </label>
+
+      <label class="card">
+        <input type="radio" name="formato" value="sin">
+        <span class="card__in">
+          <span class="chosen">Elegido</span>
+          <span class="card__name">Sin avatar</span>
+          <span class="card__dur">Todo el video es la propiedad.</span>
+          <span class="tl" aria-hidden="true">
+            <b class="bd" style="flex:1">Gancho · Cuerpo · Cierre<br><small>voz en off sobre la propiedad</small></b>
+          </span>
+          <ul>
+            <li>Imágenes de la propiedad de principio a fin.</li>
+            <li>Con voz en off.</li>
+          </ul>
+        </span>
+      </label>
+    </fieldset>
+  </section>
+
+  <!-- PASO 3 -->
+  <section class="step" data-step="3" aria-labelledby="h3" hidden>
+    <p class="eyebrow">Paso 3</p>
+    <h2 class="title" id="h3" tabindex="-1">Tu <em class="figure">material</em></h2>
+
+    <div class="meter" aria-live="polite">
+      <div class="meter__bar"><i id="meterfill"></i></div>
+      <p id="metertext"></p>
+    </div>
+
+    <div class="fields">
+
+      <div class="field" data-need="fotos">
+        <p class="field__title">Fotos y videos de la propiedad <em>Obligatorio</em></p>
+        <label class="file">
+          <input type="file" accept="image/*,video/*" multiple data-key="fotos">
+          <span class="file__btn">Elegir archivos</span>
+          <span class="file__name">Ningún archivo elegido</span>
+        </label>
+        <div class="thumbs"></div>
+      </div>
+
+      <div class="field" data-need="ambientes">
+        <p class="field__title">Ambientes a mostrar <em>Obligatorio</em></p>
+        <p class="field__note">Cada ambiente es una escena de unos 3 segundos. Tu plan permite hasta <b id="maxamb">5</b>.</p>
+        <span class="qty" role="group" aria-label="Cantidad de ambientes">
+          <button type="button" id="ambminus" aria-label="Menos ambientes">&minus;</button>
+          <output id="ambout">0</output>
+          <button type="button" id="ambplus" aria-label="Más ambientes">+</button>
+        </span>
+      </div>
+
+      <div class="field" data-need="guion">
+        <p class="field__title">Guion o datos de la propiedad <em>Obligatorio</em></p>
+        <label class="sr" for="guion">Guion o datos de la propiedad</label>
+        <textarea id="guion" rows="5" placeholder="Barrio, dormitorios, m², precio, lo que quieras destacar…"></textarea>
+      </div>
+
+      <div class="field" data-need="avatar" id="avatarfield">
+        <p class="field__title">Tu avatar <em>Obligatorio</em></p>
+        <p class="field__note">Lo elegís vos: podés subir el tuyo (por ejemplo, el agente) o dejarlo a nuestro criterio.</p>
+        <div class="seg" role="radiogroup" aria-label="Avatar">
+          <label><input type="radio" name="avatar" value="propio"><span>Subo el mío</span></label>
+          <label><input type="radio" name="avatar" value="agencia"><span>A criterio de ustedes</span></label>
+        </div>
+        <div id="avatarup" hidden>
+          <p class="field__note">Fotos del agente, con buena luz y de frente. Si querés su voz, sumá un audio.</p>
+          <label class="file">
+            <input type="file" accept="image/*,audio/*" multiple data-key="avatar">
+            <span class="file__btn">Elegir fotos o audio</span>
+            <span class="file__name">Ningún archivo elegido</span>
+          </label>
+          <div class="thumbs"></div>
+        </div>
+      </div>
+
+      <div class="field extra" data-need="mueble">
+        <label class="check check--big">
+          <input type="checkbox" id="mueble">
+          <span><b>Amueblado con IA</b> · <em class="figure">+ USD 3</em> por propiedad<br>
+          <small>Mostramos tus ambientes vacíos ya amueblados.</small></span>
+        </label>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PASO 4 -->
+  <section class="step" data-step="4" aria-labelledby="h4" hidden>
+    <p class="eyebrow">Paso 4</p>
+    <h2 class="title" id="h4" tabindex="-1">Tu <em class="figure">resumen</em></h2>
+
+    <dl class="summary" id="summary"></dl>
+
+    <div class="sumtotal">
+      <span>Total</span>
+      <b id="sumtotal">USD 0</b>
+    </div>
+    <p class="warn" id="warn" role="status"></p>
+  </section>
+
+  <!-- LISTO -->
+  <section class="step done" data-step="5" aria-labelledby="h5" hidden>
+    <div class="done__mark">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l12 12 22-26"/></svg>
+    </div>
+    <h2 class="title" id="h5" tabindex="-1">Pedido <em class="figure">enviado</em></h2>
+    <p class="hint">Te escribimos para coordinar el material.</p>
+    <button type="button" class="btn btn-secondary" id="restart">Probar de nuevo</button>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="bar glass" id="bar">
+  <div class="wrap bar__in">
+    <button type="button" class="btn btn-secondary" id="back">Atrás</button>
+    <p class="bar__total"><span id="bcount"></span> <b id="bnum"></b></p>
+    <button type="button" class="btn btn-primary" id="next"><span id="nexttext">Siguiente</span>
+      <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

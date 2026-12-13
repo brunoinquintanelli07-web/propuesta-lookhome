@@ -1,0 +1,171 @@
+/* Estilo "Noche Naranja" — tokens. Ver ESTILO.md.
+   Solo estilo visual de referencia: sin marca ni logo de terceros. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&display=swap');
+
+:root {
+  /* Neutros (oscuro por defecto) */
+  --bg: #09090B;
+  --surface: #18181B;
+  --elevated: #27272A;
+  --border: #27272A;
+  --border-strong: #3F3F46;
+  --text: #FAFAFA;
+  --text-2: #A1A1AA;
+  --text-3: #71717A;
+  --invert-bg: #FFFFFF;
+  --invert-text: #09090B;
+
+  /* Acento */
+  --accent: #F97316;
+  --accent-strong: #EA580C;
+  --accent-deep: #C2410C;
+  --accent-soft: #FB923C;
+  --accent-tint: rgba(249, 115, 22, 0.15);
+  --accent-glow: 0 4px 14px rgba(249, 115, 22, 0.35);
+  --accent-glow-lg: 0 8px 24px rgba(249, 115, 22, 0.55);
+
+  /* Estados */
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --whatsapp: #16A34A;
+
+  /* Forma */
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Sombra */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.8);
+
+  /* Tipo */
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.2s;
+
+  /* Layout */
+  --max-w: 1480px;
+}
+
+/* Variante clara para documentos imprimibles: el naranja no cambia */
+[data-theme="light"] {
+  --bg: #F4F4F5;
+  --surface: #FFFFFF;
+  --elevated: #E4E4E7;
+  --border: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --text: #09090B;
+  --text-2: #52525B;
+  --text-3: #71717A;
+  --invert-bg: #18181B;
+  --invert-text: #FFFFFF;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.title {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.figure {
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.65rem 1.4rem;
+  font: 800 0.85rem/1 var(--font);
+  letter-spacing: -0.01em;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--dur) var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--accent-strong);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: var(--accent-glow);
+}
+.btn-primary:hover {
+  background: var(--accent);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--accent-glow-lg);
+}
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-weight: 700;
+}
+.btn-secondary:hover { background: var(--elevated); border-color: var(--border-strong); }
+
+.pill {
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+.pill.is-active { background: var(--invert-bg); color: var(--invert-text); font-weight: 800; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(249, 115, 22, 0.22);
+}
+
+.media-fade {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 70%, transparent 100%);
+}
+
+.glass {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ambient {
+  background-image: radial-gradient(circle at 100% 0%, var(--accent-tint), transparent 70%);
+}
