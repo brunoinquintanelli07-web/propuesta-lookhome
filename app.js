@@ -8,7 +8,7 @@
   var MUEBLE = 3, LAST = 4;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var state;
-  function fresh() { return { step: 1, plan: null, qty: 1, format: null, amb: 0, avatar: null, mueble: false, files: {} }; }
+  function fresh() { return { step: 1, plan: null, qty: 1, format: null, amb: 0, avatar: null, mueble: false, mu: [], files: {} }; }
   state = fresh();
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -18,8 +18,8 @@
   var toastTimer, rafId, shown = 0;
 
   function plan() { return PLANS.filter(function (p) { return p.key === state.plan; })[0] || null; }
-  function unit() { var p = plan(); return p ? p.price + (state.mueble ? MUEBLE : 0) : 0; }
-  function total() { return unit() * state.qty; }
+  function muN() { return state.mueble ? state.mu.filter(function (i) { return i <= state.qty; }).length : 0; }
+  function total() { var p = plan(); return p ? p.price * state.qty + MUEBLE * muN() : 0; }
   function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
   function retrigger(el, cls) {
     if (reduced) return;
@@ -110,6 +110,7 @@
     if (state.format === "con") {
       list.push({ key: "avatar", label: "avatar", ok: state.avatar === "agencia" || (state.avatar === "propio" && (state.files.avatar || 0) > 0) });
     }
+    if (state.mueble) list.push({ key: "mueble", label: "videos a amueblar", ok: muN() > 0 });
     return list;
   }
   function updateFields() {
@@ -135,7 +136,29 @@
     state.amb++; updateFields();
   });
   $("#guion").addEventListener("input", updateFields);
-  $("#mueble").addEventListener("change", function () { state.mueble = this.checked; refresh(); });
+  function renderMu() {
+    $("#mubox").hidden = !state.mueble;
+    state.mu = state.mu.filter(function (i) { return i <= state.qty; });
+    var h = "";
+    for (var i = 1; i <= state.qty; i++) h += '<button type="button" data-i="' + i + '" aria-pressed="' + (state.mu.indexOf(i) > -1) + '">Video ' + i + '</button>';
+    if (state.qty > 1) h += '<button type="button" class="all" data-all="1">' + (state.mu.length === state.qty ? "Quitar todos" : "Todos") + '</button>';
+    $("#mulist").innerHTML = h;
+  }
+  $("#mulist").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.all) {
+      state.mu = state.mu.length === state.qty ? [] : Array.apply(null, Array(state.qty)).map(function (_, k) { return k + 1; });
+    } else {
+      var i = Number(b.dataset.i), at = state.mu.indexOf(i);
+      if (at > -1) state.mu.splice(at, 1); else state.mu.push(i);
+    }
+    renderMu(); updateFields(); refresh();
+  });
+  $("#mueble").addEventListener("change", function () {
+    state.mueble = this.checked;
+    state.mu = state.mueble ? Array.apply(null, Array(state.qty)).map(function (_, k) { return k + 1; }) : [];
+    renderMu(); updateFields(); refresh();
+  });
   $$('input[name="avatar"]').forEach(function (r) {
     r.addEventListener("change", function () { state.avatar = r.value; updateFields(); });
   });
@@ -185,7 +208,8 @@
       var av = state.avatar === "agencia" ? "A criterio de la agencia" : state.avatar === "propio" ? ((state.files.avatar || 0) ? "El tuyo · " + state.files.avatar + " archivos" : "Falta subirlo") : "Falta elegir";
       h += row("Avatar", av, state.avatar === "agencia" || (state.avatar === "propio" && (state.files.avatar || 0) > 0), i++);
     }
-    h += row("Amueblado con IA", state.mueble ? "Sí · + USD " + MUEBLE * q : "No", null, i++);
+    var ms = state.mu.filter(function (k) { return k <= q; }).sort(function (a, b) { return a - b; });
+    h += row("Amueblado con IA", state.mueble && ms.length ? (ms.length === q && q > 1 ? "Todos los videos" : (ms.length === 1 ? "Video " : "Videos ") + ms.join(", ")) + " · + USD " + MUEBLE * ms.length : "No", null, i++);
     $("#summary").innerHTML = h;
     $("#sumtotal").textContent = "USD " + total();
     var pend = reqs().filter(function (x) { return !x.ok; }).map(function (x) { return x.label; });
@@ -203,7 +227,7 @@
       var p = Number(li.dataset.p);
       li.classList.toggle("is-now", p === n); li.classList.toggle("is-done", p < n);
     });
-    if (n === 3) updateFields();
+    if (n === 3) { renderMu(); updateFields(); }
     if (n === 4) renderSummary();
     $(".progress").hidden = n > LAST; bar.hidden = n > LAST;
     back.style.visibility = n === 1 ? "hidden" : "visible";

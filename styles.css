@@ -100,6 +100,11 @@ textarea:focus{outline:2px solid var(--accent);border-color:transparent}
 .seg input:checked+span{background:var(--invert-bg);color:var(--invert-text);font-weight:800}
 .seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .extra{grid-column:1/-1}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chips button{border:1px solid var(--border-strong);background:var(--elevated);color:var(--text-2);border-radius:9999px;padding:.45rem .95rem;font:700 .85rem var(--font);cursor:pointer;transition:all .2s var(--ease-out)}
+.chips button:hover{border-color:var(--accent)}
+.chips button[aria-pressed="true"]{background:var(--accent-strong);border-color:var(--accent);color:#fff;font-weight:800;box-shadow:var(--accent-glow)}
+.chips .all{background:transparent;border-style:dashed}
 .check{display:flex;gap:.8rem;align-items:flex-start;cursor:pointer}
 .check input{accent-color:var(--accent);width:20px;height:20px;margin-top:.15rem;flex:none}
 .check small{color:var(--text-2);font-weight:600}
