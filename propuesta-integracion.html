@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Propuesta · Venta de videos dentro de la plataforma</title>
+<title>Propuesta LookHome</title>
 <link rel="stylesheet" href="tokens.css">
 <style>
 @page{size:A4;margin:0}
@@ -45,6 +45,10 @@ li b{color:var(--text);font-weight:800}
 .pill{display:inline-block;font-size:7pt;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);border:1px solid var(--accent);background:var(--accent-tint);border-radius:9999px;padding:.7mm 2.6mm;margin-bottom:2mm}
 .same{display:flex;align-items:center;gap:3mm;background:var(--accent-tint);border:1px solid var(--accent);border-radius:9999px;padding:2mm 4mm 2mm 2mm;font-weight:800;color:var(--text);font-size:9pt;align-self:flex-start}
 .same i{display:grid;place-items:center;width:6mm;height:6mm;border-radius:50%;background:var(--accent-strong);color:#fff;font-style:normal;font-weight:900}
+.ft{width:100%;border-collapse:collapse;font-size:8pt}
+.ft th{text-align:left;font-size:6.5pt;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);font-weight:700;padding-bottom:1mm;border-bottom:1px solid var(--border-strong)}
+.ft td{padding:1.3mm 0;border-bottom:1px solid var(--elevated);color:var(--text-2);font-weight:600}
+.ft td:first-child{color:var(--text);font-weight:800}
 .rule{border-top:1px solid var(--elevated)}
 .pend{border:1px dashed var(--border-strong);border-radius:12px;padding:4mm}
 .pend b{color:var(--text)}
@@ -58,10 +62,8 @@ li b{color:var(--text);font-weight:800}
 <!-- PÁGINA 1 -->
 <section class="page">
   <div>
-    <p class="eyebrow">Propuesta de integración · Para Look Home</p>
-    <h1 style="margin-top:3mm">Vendé videos de propiedades,<br><span class="o">dentro de tu plataforma</span></h1>
+    <h1>Propuesta <span class="o">LookHome</span></h1>
   </div>
-  <p class="lead">Las inmobiliarias de tu portal piden su video sin salir de él. Eligen plan, formato y material, y ven el total al instante. Nosotros producimos y entregamos.</p>
   <a class="cta" href="https://propuesta-lookhome.vercel.app/">Probá la demo interactiva <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 
   <div>
@@ -108,14 +110,28 @@ li b{color:var(--text);font-weight:800}
     <div class="same" style="margin-bottom:3mm"><i>=</i>Mismo precio en los dos formatos</div>
     <div class="grid2">
       <div class="c">
-        <h3>Con avatar</h3>
-        <div class="tl"><b class="av">Gancho<small>avatar</small></b><b>Cuerpo<small>la propiedad</small></b><b class="av">Cierre<small>avatar</small></b></div>
-        <p>El avatar abre y cierra el video. En el medio, solo la propiedad.</p>
+        <span class="pill">Formato 1</span>
+        <h3 style="font-size:13pt">Con avatar</h3>
+        <p>El avatar aparece en el gancho y en el cierre. En el cuerpo se ve la propiedad, con voz en off.</p>
+        <div class="tl"><b class="av">Gancho<small>avatar</small></b><b>Cuerpo<small>propiedad</small></b><b class="av">Cierre<small>avatar</small></b></div>
+        <table class="ft">
+          <tr><th></th><th>Se ve</th><th>Se escucha</th></tr>
+          <tr><td>Gancho</td><td>El avatar</td><td>El avatar</td></tr>
+          <tr><td>Cuerpo</td><td>La propiedad</td><td>Voz en off</td></tr>
+          <tr><td>Cierre</td><td>El avatar</td><td>El avatar</td></tr>
+        </table>
       </div>
       <div class="c">
-        <h3>Sin avatar</h3>
-        <div class="tl"><b>Gancho · Cuerpo · Cierre<small>voz en off sobre la propiedad</small></b></div>
-        <p>Todo el video es la propiedad, con una voz en off que lo cuenta.</p>
+        <span class="pill">Formato 2</span>
+        <h3 style="font-size:13pt">Sin avatar</h3>
+        <p>Todo el video es la propiedad, de principio a fin, con voz en off.</p>
+        <div class="tl"><b>Gancho<small>propiedad</small></b><b>Cuerpo<small>propiedad</small></b><b>Cierre<small>propiedad</small></b></div>
+        <table class="ft">
+          <tr><th></th><th>Se ve</th><th>Se escucha</th></tr>
+          <tr><td>Gancho</td><td>La propiedad</td><td>Voz en off</td></tr>
+          <tr><td>Cuerpo</td><td>La propiedad</td><td>Voz en off</td></tr>
+          <tr><td>Cierre</td><td>La propiedad</td><td>Voz en off</td></tr>
+        </table>
       </div>
     </div>
   </div>
@@ -126,7 +142,7 @@ li b{color:var(--text);font-weight:800}
       <ul style="margin-top:2mm">
         <li>Solo en el formato con avatar.</li>
         <li>Lo elige la inmobiliaria: <b>sube el suyo</b>, por ejemplo, el agente, o lo <b>deja a nuestro criterio</b>.</li>
-        <li>Si sube el suyo, manda fotos con buena luz y de frente.</li>
+        <li>Si sube el suyo, manda <b>mínimo 3 fotos</b> con buena luz, donde se vea el <b>cuerpo entero</b> y la <b>altura</b> de la persona.</li>
       </ul>
     </div>
     <div class="c">
@@ -155,25 +171,6 @@ li b{color:var(--text);font-weight:800}
         <li><b>Cantidad de ambientes</b> a mostrar.</li>
         <li>El <b>avatar</b> y el <b>audio</b> de voz, solo si elige subirlos.</li>
       </ul>
-    </div>
-  </div>
-
-  <div class="c">
-    <h3>Ejemplo de total</h3>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:6mm;margin-top:1mm">
-      <p>2 videos Pro, con avatar, y amueblado en 1 de ellos<br>USD 21 × 2 + USD 3</p>
-      <div class="price" style="font-size:26pt;margin:0">USD 45</div>
-    </div>
-  </div>
-
-  <div class="grid2">
-    <div class="pend">
-      <h3 style="font-size:10.5pt;font-weight:800;margin-bottom:1.5mm">Inversión de la integración</h3>
-      <p style="font-size:8.5pt"><b>A definir.</b> Depende de cómo esté armada tu plataforma y de cómo prefieras cobrar el servicio a las inmobiliarias.</p>
-    </div>
-    <div class="c">
-      <h3>Próximos pasos</h3>
-      <ul style="margin-top:1.5mm"><li>Te mostramos la demo del pedido.</li><li>Definimos cómo se integra y cómo se cobra.</li><li>Armamos un piloto con algunas inmobiliarias.</li></ul>
     </div>
   </div>
 

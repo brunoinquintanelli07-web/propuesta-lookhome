@@ -109,7 +109,7 @@
       { key: "guion", label: "guion o datos", ok: $("#guion").value.trim().length > 0 }
     ];
     if (state.format === "con") {
-      list.push({ key: "avatar", label: "avatar", ok: state.avatar === "agencia" || (state.avatar === "propio" && (state.files.avatar || 0) > 0 && vozOk()) });
+      list.push({ key: "avatar", label: "avatar", ok: state.avatar === "agencia" || (state.avatar === "propio" && (state.files.avatar || 0) >= 3 && vozOk()) });
     }
     if (state.mueble) list.push({ key: "mueble", label: "videos a amueblar", ok: muN() > 0 });
     return list;
@@ -211,8 +211,8 @@
     var g = $("#guion").value.trim();
     h += row("Guion o datos", g ? esc(g.length > 120 ? g.slice(0, 120) + "…" : g) : "Falta escribirlo", g.length > 0, i++);
     if (state.format === "con") {
-      var av = state.avatar === "agencia" ? "A criterio de la agencia" : state.avatar === "propio" ? ((state.files.avatar || 0) ? "El tuyo · " + state.files.avatar + (state.files.avatar === 1 ? " foto" : " fotos") : "Falta subirlo") : "Falta elegir";
-      h += row("Avatar", av, state.avatar === "agencia" || (state.avatar === "propio" && (state.files.avatar || 0) > 0), i++);
+      var av = state.avatar === "agencia" ? "A criterio de la agencia" : state.avatar === "propio" ? ((state.files.avatar || 0) >= 3 ? "El tuyo · " + state.files.avatar + " fotos" : (state.files.avatar || 0) ? "Faltan fotos (mínimo 3)" : "Falta subirlo") : "Falta elegir";
+      h += row("Avatar", av, state.avatar === "agencia" || (state.avatar === "propio" && (state.files.avatar || 0) >= 3), i++);
       if (state.avatar === "propio") {
         var vz = state.voz === "si" ? ((state.files.voz || 0) ? "Clonar su voz · audio subido" : "Falta subir el audio") : state.voz === "no" ? "Sin clonar, a criterio de la agencia" : "Falta elegir";
         h += row("Voz del avatar", vz, vozOk(), i++);
