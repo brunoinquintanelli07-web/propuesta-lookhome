@@ -58,7 +58,7 @@
     var h = '<legend class="sr">Plan de video</legend>';
     PLANS.forEach(function (p) {
       var on = state.plan === p.key;
-      h += '<label class="card"><input type="radio" name="plan" value="' + p.key + '"' + (on ? " checked" : "") + '>' +
+      h += '<label class="card' + (p.was ? " card--off" : "") + '"><input type="radio" name="plan" value="' + p.key + '"' + (on ? " checked" : "") + '>' +
         '<span class="card__in"><span class="chosen">Elegido</span>' +
         (p.was ? '<span class="tag">En descuento</span>' : "") +
         '<span class="card__name">' + p.name + '</span>' +

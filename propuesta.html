@@ -27,7 +27,9 @@ h2{font-size:17pt;font-weight:900;letter-spacing:-.03em;line-height:1.1}
 .c li{padding-left:4mm;position:relative}
 .c li::before{content:"";position:absolute;left:0;top:.5em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .price{font-size:26pt;font-weight:900;font-style:italic;letter-spacing:-.04em;color:var(--accent);line-height:1;margin:2mm 0 1mm}
-.was{font-size:8.5pt;color:var(--text-3);text-decoration:line-through;font-weight:700}
+.was{font-size:11pt;color:#DC2626;text-decoration:line-through;text-decoration-thickness:1.5px;font-weight:900}
+.tag.off{top:-2.5mm;right:3mm;background:#DC2626;font-size:7.5pt;padding:1mm 3mm;box-shadow:0 2px 8px rgba(220,38,38,.45)}
+.c.off{border-color:#DC2626;box-shadow:0 0 0 1px #DC2626,0 4px 14px rgba(220,38,38,.2)}
 .dur{font-size:10pt;font-weight:800}
 .tag{position:absolute;top:3mm;right:3mm;font-size:6.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:var(--accent-strong);border-radius:9999px;padding:.6mm 2.2mm}
 .tl{display:flex;gap:1.2mm;margin:2.5mm 0}
@@ -59,7 +61,7 @@ h2{font-size:17pt;font-weight:900;letter-spacing:-.03em;line-height:1.1}
     <h2>Elegí tu <span class="figure" style="color:var(--accent)">plan</span></h2>
     <div class="grid4">
       <div class="c"><h3>Estándar</h3><div class="price">USD 15</div><p class="dur">5 a 15 s</p><ul><li>Hasta 5 ambientes</li></ul></div>
-      <div class="c"><span class="tag">En descuento</span><h3>Pro</h3><div class="price">USD 22</div><span class="was">antes USD 30</span><p class="dur">15 a 30 s</p><ul><li>Hasta 10 ambientes</li></ul></div>
+      <div class="c off"><span class="tag off">En descuento</span><h3>Pro</h3><div class="price">USD 22</div><span class="was">antes USD 30</span><p class="dur">15 a 30 s</p><ul><li>Hasta 10 ambientes</li></ul></div>
       <div class="c"><h3>Premium</h3><div class="price">USD 32</div><p class="dur">30 s a 1 min</p><ul><li>Hasta 20 ambientes</li></ul></div>
       <div class="c"><h3>Ultra</h3><div class="price">USD 48</div><p class="dur">1 a 2 min</p><ul><li>Hasta 40 ambientes</li></ul></div>
     </div>
