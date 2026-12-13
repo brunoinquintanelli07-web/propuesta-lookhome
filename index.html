@@ -131,13 +131,30 @@
           <label><input type="radio" name="avatar" value="agencia"><span>A criterio de ustedes</span></label>
         </div>
         <div id="avatarup" hidden>
-          <p class="field__note">Fotos del agente, con buena luz y de frente. Si querés su voz, sumá un audio.</p>
-          <label class="file">
-            <input type="file" accept="image/*,audio/*" multiple data-key="avatar">
-            <span class="file__btn">Elegir fotos o audio</span>
-            <span class="file__name">Ningún archivo elegido</span>
-          </label>
-          <div class="thumbs"></div>
+          <div class="fg" data-fg>
+            <p class="field__note">Fotos del agente, con buena luz y de frente.</p>
+            <label class="file">
+              <input type="file" accept="image/*" multiple data-key="avatar">
+              <span class="file__btn">Elegir fotos</span>
+              <span class="file__name">Ningún archivo elegido</span>
+            </label>
+            <div class="thumbs"></div>
+          </div>
+          <div class="fg" data-fg>
+            <p class="field__note"><b>¿Querés que el avatar hable con la voz del agente?</b> Clonamos su voz a partir de un audio.</p>
+            <div class="seg" role="radiogroup" aria-label="Clonar la voz">
+              <label><input type="radio" name="voz" value="si"><span>Sí, subo un audio</span></label>
+              <label><input type="radio" name="voz" value="no"><span>No, voz a criterio de ustedes</span></label>
+            </div>
+            <div id="vozup" hidden>
+              <p class="field__note">Un audio del agente hablando claro, sin ruido de fondo, de 1 a 3 minutos.</p>
+              <label class="file">
+                <input type="file" accept="audio/*,.mp3" data-key="voz">
+                <span class="file__btn">Elegir audio</span>
+                <span class="file__name">Ningún archivo elegido</span>
+              </label>
+            </div>
+          </div>
         </div>
       </div>
 

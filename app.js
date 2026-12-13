@@ -8,7 +8,7 @@
   var MUEBLE = 3, LAST = 4;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var state;
-  function fresh() { return { step: 1, plan: null, qty: 1, format: null, amb: 0, avatar: null, mueble: false, mu: [], files: {} }; }
+  function fresh() { return { step: 1, plan: null, qty: 1, format: null, amb: 0, avatar: null, voz: null, mueble: false, mu: [], files: {} }; }
   state = fresh();
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -101,6 +101,7 @@
   });
 
   // Material
+  function vozOk() { return state.voz === "no" || (state.voz === "si" && (state.files.voz || 0) > 0); }
   function reqs() {
     var list = [
       { key: "fotos", label: "fotos o videos", ok: (state.files.fotos || 0) > 0 },
@@ -108,7 +109,7 @@
       { key: "guion", label: "guion o datos", ok: $("#guion").value.trim().length > 0 }
     ];
     if (state.format === "con") {
-      list.push({ key: "avatar", label: "avatar", ok: state.avatar === "agencia" || (state.avatar === "propio" && (state.files.avatar || 0) > 0) });
+      list.push({ key: "avatar", label: "avatar", ok: state.avatar === "agencia" || (state.avatar === "propio" && (state.files.avatar || 0) > 0 && vozOk()) });
     }
     if (state.mueble) list.push({ key: "mueble", label: "videos a amueblar", ok: muN() > 0 });
     return list;
@@ -119,6 +120,7 @@
     $("#ambout").textContent = state.amb;
     $("#avatarfield").hidden = state.format !== "con";
     $("#avatarup").hidden = state.avatar !== "propio";
+    $("#vozup").hidden = state.voz !== "si";
     var r = reqs(), done = 0;
     r.forEach(function (q) {
       if (q.ok) done++;
@@ -163,10 +165,14 @@
     r.addEventListener("change", function () { state.avatar = r.value; updateFields(); });
   });
 
+  $$('input[name="voz"]').forEach(function (r) {
+    r.addEventListener("change", function () { state.voz = r.value; updateFields(); });
+  });
   function clearThumbs(inp) {
     (inp._urls || []).forEach(function (u) { URL.revokeObjectURL(u); });
     inp._urls = [];
-    var t = inp.closest(".field").querySelector(".thumbs"); t.innerHTML = ""; return t;
+    var box = inp.closest("[data-fg]") || inp.closest(".field");
+    var t = box.querySelector(".thumbs") || document.createElement("div"); t.innerHTML = ""; return t;
   }
   $$('input[type="file"]').forEach(function (inp) {
     inp.addEventListener("change", function () {
@@ -205,8 +211,12 @@
     var g = $("#guion").value.trim();
     h += row("Guion o datos", g ? esc(g.length > 120 ? g.slice(0, 120) + "…" : g) : "Falta escribirlo", g.length > 0, i++);
     if (state.format === "con") {
-      var av = state.avatar === "agencia" ? "A criterio de la agencia" : state.avatar === "propio" ? ((state.files.avatar || 0) ? "El tuyo · " + state.files.avatar + " archivos" : "Falta subirlo") : "Falta elegir";
+      var av = state.avatar === "agencia" ? "A criterio de la agencia" : state.avatar === "propio" ? ((state.files.avatar || 0) ? "El tuyo · " + state.files.avatar + (state.files.avatar === 1 ? " foto" : " fotos") : "Falta subirlo") : "Falta elegir";
       h += row("Avatar", av, state.avatar === "agencia" || (state.avatar === "propio" && (state.files.avatar || 0) > 0), i++);
+      if (state.avatar === "propio") {
+        var vz = state.voz === "si" ? ((state.files.voz || 0) ? "Clonar su voz · audio subido" : "Falta subir el audio") : state.voz === "no" ? "Sin clonar, a criterio de la agencia" : "Falta elegir";
+        h += row("Voz del avatar", vz, vozOk(), i++);
+      }
     }
     var ms = state.mu.filter(function (k) { return k <= q; }).sort(function (a, b) { return a - b; });
     h += row("Amueblado con IA", state.mueble && ms.length ? (ms.length === q && q > 1 ? "Todos los videos" : (ms.length === 1 ? "Video " : "Videos ") + ms.join(", ")) + " · + USD " + MUEBLE * ms.length : "No", null, i++);
