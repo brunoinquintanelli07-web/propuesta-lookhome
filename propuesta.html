@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Propuesta · Videos de propiedades</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0}
+html,body{background:#fff}
+body{font-size:10.5pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:14mm 15mm;background:var(--bg);position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column;gap:9mm}
+.page:last-child{page-break-after:auto}
+.page::before{content:"";position:absolute;right:0;top:0;width:120mm;height:90mm;background:radial-gradient(circle at 100% 0%,rgba(249,115,22,.18),transparent 70%);pointer-events:none}
+.eyebrow{font-size:8pt}
+h1{font-size:34pt;font-weight:900;letter-spacing:-.03em;line-height:1.02}
+h2{font-size:17pt;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.figure{font-style:italic}
+.lead{color:var(--text-2);font-size:10.5pt;max-width:140mm;font-weight:600}
+.sec{display:grid;gap:3mm;position:relative}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.c{background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:4mm;box-shadow:var(--shadow-sm);position:relative}
+.c h3{font-size:12pt;font-weight:900;letter-spacing:-.02em}
+.c p,.c li{font-size:9pt;color:var(--text-2);font-weight:600}
+.c ul{list-style:none;padding:0;display:grid;gap:1.2mm;margin-top:2mm}
+.c li{padding-left:4mm;position:relative}
+.c li::before{content:"";position:absolute;left:0;top:.5em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.price{font-size:26pt;font-weight:900;font-style:italic;letter-spacing:-.04em;color:var(--accent);line-height:1;margin:2mm 0 1mm}
+.was{font-size:8.5pt;color:var(--text-3);text-decoration:line-through;font-weight:700}
+.dur{font-size:10pt;font-weight:800}
+.tag{position:absolute;top:3mm;right:3mm;font-size:6.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:var(--accent-strong);border-radius:9999px;padding:.6mm 2.2mm}
+.tl{display:flex;gap:1.2mm;margin:2.5mm 0}
+.tl b{border-radius:6px;padding:2mm;font-size:8pt;font-weight:800;line-height:1.2;background:var(--elevated);flex:1}
+.tl b.av{background:var(--accent-strong);color:#fff;flex:.7}
+.tl small{display:block;font-weight:600;font-size:7pt;opacity:.85}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.n{display:inline-grid;place-items:center;width:6mm;height:6mm;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:8.5pt;margin-bottom:1.5mm}
+.cta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6mm;background:#18181B;color:#fff;border-radius:14px;padding:6mm 7mm}
+.cta h2{font-size:15pt}
+.cta p{color:#A1A1AA;font-size:9pt;font-weight:600;margin-top:1mm}
+.btn{background:var(--accent-strong);color:#fff;border-radius:9999px;padding:3mm 6mm;font-weight:800;font-size:10pt;white-space:nowrap;box-shadow:var(--accent-glow)}
+.foot{font-size:7.5pt;color:var(--text-3);font-weight:600}
+.eq{font-size:9pt;color:var(--text-2);font-weight:700}
+.eq b{color:var(--text)}
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1 -->
+<section class="page">
+  <div class="sec">
+    <p class="eyebrow">Propuesta · Preparada para Look Home</p>
+    <h1>Videos de propiedades<br>para tus <span class="figure" style="color:var(--accent)">inmobiliarias</span></h1>
+    <p class="lead">Cuatro planes con la misma calidad. Solo cambia la duración. Dos formatos al mismo precio.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Elegí tu <span class="figure" style="color:var(--accent)">plan</span></h2>
+    <div class="grid4">
+      <div class="c"><h3>Estándar</h3><div class="price">USD 15</div><p class="dur">5 a 15 s</p><ul><li>Hasta 5 ambientes</li></ul></div>
+      <div class="c"><span class="tag">En descuento</span><h3>Pro</h3><div class="price">USD 22</div><span class="was">antes USD 30</span><p class="dur">15 a 30 s</p><ul><li>Hasta 10 ambientes</li></ul></div>
+      <div class="c"><h3>Premium</h3><div class="price">USD 32</div><p class="dur">30 s a 1 min</p><ul><li>Hasta 20 ambientes</li></ul></div>
+      <div class="c"><h3>Ultra</h3><div class="price">USD 48</div><p class="dur">1 a 2 min</p><ul><li>Hasta 40 ambientes</li></ul></div>
+    </div>
+    <p class="eq">Precio por video. Cada ambiente es una escena de unos <b>3 segundos</b>. La cantidad de ambientes se define al pedir el video.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Dos <span class="figure" style="color:var(--accent)">formatos</span>, mismo precio</h2>
+    <div class="grid2">
+      <div class="c">
+        <h3>1 · Con avatar</h3>
+        <div class="tl"><b class="av">Gancho<small>avatar</small></b><b>Cuerpo<small>la propiedad</small></b><b class="av">Cierre<small>avatar</small></b></div>
+        <ul><li>El avatar aparece en el gancho y en el cierre.</li><li>El cuerpo muestra la propiedad, sin avatar.</li></ul>
+      </div>
+      <div class="c">
+        <h3>2 · Sin avatar</h3>
+        <div class="tl"><b>Gancho · Cuerpo · Cierre<small>voz en off sobre la propiedad</small></b></div>
+        <ul><li>Todo el video es la propiedad.</li><li>Con voz en off de principio a fin.</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot" style="margin-top:auto">Precios en dólares estadounidenses, por video.</p>
+</section>
+
+<!-- PÁGINA 2 -->
+<section class="page">
+  <div class="sec">
+    <p class="eyebrow">Cómo trabajamos</p>
+    <h2 style="font-size:24pt">Simple de pedir, <span class="figure" style="color:var(--accent)">claro</span> de pagar</h2>
+  </div>
+
+  <div class="grid2">
+    <div class="c">
+      <h3>Avatar a tu elección</h3>
+      <p style="margin-top:1.5mm">En el formato con avatar, lo elegís vos.</p>
+      <ul><li>Subí el tuyo, por ejemplo, el agente.</li><li>O dejalo a nuestro criterio.</li></ul>
+    </div>
+    <div class="c">
+      <span class="tag">Extra</span>
+      <h3>Amueblado con IA</h3>
+      <div class="price" style="font-size:22pt">+ USD 3</div>
+      <p>Por propiedad. Mostramos tus ambientes vacíos ya amueblados.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Lo que nos <span class="figure" style="color:var(--accent)">mandás</span></h2>
+    <div class="steps">
+      <div class="c"><span class="n">1</span><h3>Fotos y videos</h3><p>De la propiedad, uno por ambiente.</p></div>
+      <div class="c"><span class="n">2</span><h3>Guion o datos</h3><p>Barrio, dormitorios, m², precio y lo que quieras destacar.</p></div>
+      <div class="c"><span class="n">3</span><h3>Tu avatar</h3><p>Solo si elegís subir el tuyo.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Un ejemplo de <span class="figure" style="color:var(--accent)">total</span></h2>
+    <div class="c" style="display:flex;justify-content:space-between;align-items:center;gap:6mm">
+      <div>
+        <h3>1 video Pro, con avatar y amueblado</h3>
+        <p style="margin-top:1mm">USD 22 del plan + USD 3 de amueblado</p>
+      </div>
+      <div class="price" style="font-size:30pt;margin:0">USD 25</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Probá el <span class="figure" style="color:var(--accent)">pedido</span></h2>
+    <p class="lead">Armá tu pedido en 4 pasos: plan, formato, material y resumen. El total se calcula solo.</p>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h2>¿Arrancamos?</h2>
+      <p>Escribinos y coordinamos el primer video. [Contacto: completar]</p>
+    </div>
+    <span class="btn">Pedir mi video</span>
+  </div>
+  <p class="foot">Propuesta sujeta a confirmación. [Validez: completar]</p>
+</section>
+
+</body>
+</html>
