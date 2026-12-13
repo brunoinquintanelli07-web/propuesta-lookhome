@@ -266,6 +266,7 @@
     renderPlans(); show(1);
   });
 
+  if (reduced) $$(".phone video").forEach(function (v) { v.autoplay = false; v.pause(); });
   renderPlans();
   $$(".formats .card").forEach(function (el, i) { el.style.setProperty("--i", i); });
   show(1);

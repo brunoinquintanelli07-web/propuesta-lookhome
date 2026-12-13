@@ -197,3 +197,6 @@ textarea:focus{outline:2px solid var(--accent);border-color:transparent}
 @keyframes wv{50%{height:100%}}
 @media (max-width:420px){.formats{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.ph__tag b:first-child{opacity:1}.ph__av{opacity:0}.ph__prog i::after{transform:scaleX(.5)}}
+
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.phone{width:148px}
