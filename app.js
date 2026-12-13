@@ -1,7 +1,7 @@
 (function () {
   var PLANS = [
     { key: "estandar", name: "Estándar", price: 15, dur: "5 a 15 segundos", max: 5 },
-    { key: "pro", name: "Pro", price: 22, was: 30, dur: "15 a 30 segundos", max: 10 },
+    { key: "pro", name: "Pro", price: 21, was: 28, dur: "15 a 30 segundos", max: 10 },
     { key: "premium", name: "Premium", price: 32, dur: "30 segundos a 1 minuto", max: 20 },
     { key: "ultra", name: "Ultra", price: 48, dur: "1 a 2 minutos", max: 40 }
   ];

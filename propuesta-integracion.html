@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Propuesta · Venta de videos dentro de la plataforma</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0}
+html,body{background:#09090B}
+body{font-size:9.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:16mm 16mm 12mm;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6.5mm;page-break-after:always}
+.page:last-child{page-break-after:auto}
+.page::before{content:"";position:absolute;right:0;top:0;width:150mm;height:110mm;background:radial-gradient(circle at 100% 0%,rgba(249,115,22,.22),transparent 70%);pointer-events:none}
+.page>*{position:relative}
+.eyebrow{font-size:7.5pt}
+h1{font-size:31pt;font-weight:900;letter-spacing:-.03em;line-height:1.03}
+h2{font-size:12.5pt;font-weight:900;letter-spacing:-.02em;margin-bottom:2.5mm}
+.o{color:var(--accent);font-style:italic}
+.lead{font-size:10.5pt;color:var(--text-2);max-width:150mm}
+p,li{color:var(--text-2);font-weight:600}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.c{background:var(--surface);border:1px solid var(--elevated);border-radius:12px;padding:4mm;position:relative}
+.c h3{font-size:10.5pt;font-weight:800;letter-spacing:-.01em;margin-bottom:1mm}
+.c p{font-size:8.5pt;line-height:1.4}
+.num{display:block;color:var(--accent);font-size:20pt;font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1;margin-bottom:1.5mm}
+.price{font-size:22pt;font-weight:900;font-style:italic;letter-spacing:-.04em;color:var(--accent);line-height:1;margin:1.5mm 0 .5mm}
+.was{display:block;font-size:9.5pt;font-weight:900;color:var(--danger);text-decoration:line-through;text-decoration-thickness:1.5px}
+.off{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger),0 0 16px rgba(239,68,68,.25)}
+.tag{position:absolute;top:-2.2mm;right:3mm;font-size:6.5pt;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:var(--danger);border-radius:9999px;padding:.9mm 2.6mm;box-shadow:0 2px 10px rgba(239,68,68,.5)}
+.dur{font-size:9pt;font-weight:800;color:var(--text)}
+.sc{display:flex;gap:1px;margin:2.5mm 0 1.2mm;height:3mm}
+.sc i{flex:1;background:var(--accent);border-radius:1px;opacity:.9}
+.scn{font-size:7.5pt;color:var(--text-2);font-weight:700}
+.scn b{color:var(--accent)}
+ul{list-style:none;padding:0;display:grid;gap:1.4mm}
+li{padding-left:4.5mm;position:relative;font-size:9pt}
+li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+li b{color:var(--text);font-weight:800}
+.tl{display:flex;gap:1mm;margin:2mm 0 2.5mm}
+.tl b{border-radius:5px;padding:1.8mm 2mm;font-size:7.5pt;font-weight:800;line-height:1.2;background:var(--elevated);flex:1;color:var(--text)}
+.tl b.av{background:var(--accent-strong);color:#fff;flex:.7}
+.tl small{display:block;font-weight:600;font-size:6.5pt;opacity:.85}
+.pill{display:inline-block;font-size:7pt;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);border:1px solid var(--accent);background:var(--accent-tint);border-radius:9999px;padding:.7mm 2.6mm;margin-bottom:2mm}
+.same{display:flex;align-items:center;gap:3mm;background:var(--accent-tint);border:1px solid var(--accent);border-radius:9999px;padding:2mm 4mm 2mm 2mm;font-weight:800;color:var(--text);font-size:9pt;align-self:flex-start}
+.same i{display:grid;place-items:center;width:6mm;height:6mm;border-radius:50%;background:var(--accent-strong);color:#fff;font-style:normal;font-weight:900}
+.rule{border-top:1px solid var(--elevated)}
+.pend{border:1px dashed var(--border-strong);border-radius:12px;padding:4mm}
+.pend b{color:var(--text)}
+.foot{margin-top:auto;font-size:7.5pt;color:var(--text-3);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1 -->
+<section class="page">
+  <div>
+    <p class="eyebrow">Propuesta de integración · Para Look Home</p>
+    <h1 style="margin-top:3mm">Vendé videos de propiedades,<br><span class="o">dentro de tu plataforma</span></h1>
+  </div>
+  <p class="lead">Las inmobiliarias de tu portal piden su video sin salir de él. Eligen plan, formato y material, y ven el total al instante. Nosotros producimos y entregamos.</p>
+
+  <div>
+    <h2>Cómo funciona el <span class="o">pedido</span></h2>
+    <div class="grid4">
+      <div class="c"><span class="num">1</span><h3>Plan</h3><p>Elige la duración del video y cuántos necesita.</p></div>
+      <div class="c"><span class="num">2</span><h3>Formato</h3><p>Con avatar o sin avatar. Mismo precio.</p></div>
+      <div class="c"><span class="num">3</span><h3>Material</h3><p>Sube fotos, videos y datos. Elige ambientes, avatar y extras.</p></div>
+      <div class="c"><span class="num">4</span><h3>Resumen</h3><p>Revisa el total y envía el pedido.</p></div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Planes y <span class="o">costos</span></h2>
+    <div class="grid4" style="margin-top:4mm">
+      <div class="c"><h3>Estándar</h3><div class="price">USD 15</div><p class="dur">5 a 15 s</p>
+        <div class="sc"><i></i><i></i><i></i><i></i><i></i></div><p class="scn"><b>Hasta 5</b> escenas</p></div>
+      <div class="c off"><span class="tag">En descuento</span><h3>Pro</h3><div class="price">USD 21</div><span class="was">antes USD 28</span><p class="dur">15 a 30 s</p>
+        <div class="sc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="scn"><b>Hasta 10</b> escenas</p></div>
+      <div class="c"><h3>Premium</h3><div class="price">USD 32</div><p class="dur">30 s a 1 min</p>
+        <div class="sc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="scn"><b>Hasta 20</b> escenas</p></div>
+      <div class="c"><h3>Ultra</h3><div class="price">USD 48</div><p class="dur">1 a 2 min</p>
+        <div class="sc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="scn"><b>Hasta 40</b> escenas</p></div>
+    </div>
+    <p style="margin-top:3mm;font-size:8.5pt">Precio por video, en USD. Misma calidad en los cuatro planes: cambia solo la duración.</p>
+  </div>
+
+  <div class="c">
+    <span class="pill">Las escenas</span>
+    <ul>
+      <li><b>Una escena es un ambiente</b> de la propiedad: living, cocina, dormitorio, fachada.</li>
+      <li>Cada escena dura <b>unos 3 segundos</b>. Por eso la duración sale de la cantidad de escenas.</li>
+      <li>La inmobiliaria <b>indica cuántos ambientes quiere</b> al pedir el video, hasta el máximo de su plan.</li>
+    </ul>
+  </div>
+
+  <div class="foot"><span>Propuesta de integración</span><span>1 / 2</span></div>
+</section>
+
+<!-- PÁGINA 2 -->
+<section class="page">
+  <div>
+    <h2>Dos <span class="o">formatos</span></h2>
+    <div class="same" style="margin-bottom:3mm"><i>=</i>Mismo precio en los dos formatos</div>
+    <div class="grid2">
+      <div class="c">
+        <h3>Con avatar</h3>
+        <div class="tl"><b class="av">Gancho<small>avatar</small></b><b>Cuerpo<small>la propiedad</small></b><b class="av">Cierre<small>avatar</small></b></div>
+        <p>El avatar abre y cierra el video. En el medio, solo la propiedad.</p>
+      </div>
+      <div class="c">
+        <h3>Sin avatar</h3>
+        <div class="tl"><b>Gancho · Cuerpo · Cierre<small>voz en off sobre la propiedad</small></b></div>
+        <p>Todo el video es la propiedad, con una voz en off que lo cuenta.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="c">
+      <h3>El avatar</h3>
+      <ul style="margin-top:2mm">
+        <li>Solo en el formato con avatar.</li>
+        <li>Lo elige la inmobiliaria: <b>sube el suyo</b>, por ejemplo, el agente, o lo <b>deja a nuestro criterio</b>.</li>
+        <li>Si sube el suyo, manda fotos con buena luz y de frente.</li>
+      </ul>
+    </div>
+    <div class="c">
+      <h3>La voz del avatar</h3>
+      <ul style="margin-top:2mm">
+        <li>Si sube su avatar, <b>puede clonar la voz</b> del agente o no.</li>
+        <li>Para clonarla, sube un audio hablando claro, sin ruido de fondo.</li>
+        <li>Si prefiere no clonarla, la voz queda a nuestro criterio.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="c">
+      <span class="pill">Extra opcional</span>
+      <h3>Amueblado de propiedades con IA</h3>
+      <div class="price">+ USD 3</div>
+      <p style="margin-bottom:2mm">Por cada video amueblado. Muestra los ambientes vacíos ya amueblados.</p>
+      <ul><li>La inmobiliaria <b>elige cuáles videos</b> amueblar: el 1, el 2, todos…</li><li>Solo se cobra por los videos elegidos.</li></ul>
+    </div>
+    <div class="c">
+      <h3>Qué manda la inmobiliaria</h3>
+      <ul style="margin-top:2mm">
+        <li><b>Fotos y videos</b> de la propiedad.</li>
+        <li><b>Guion o datos</b>: barrio, dormitorios, m², precio y lo que quiera destacar.</li>
+        <li><b>Cantidad de ambientes</b> a mostrar.</li>
+        <li>El <b>avatar</b> y el <b>audio</b> de voz, solo si elige subirlos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="c">
+    <h3>Ejemplo de total</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6mm;margin-top:1mm">
+      <p>2 videos Pro, con avatar, y amueblado en 1 de ellos<br>USD 21 × 2 + USD 3</p>
+      <div class="price" style="font-size:26pt;margin:0">USD 45</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="pend">
+      <h3 style="font-size:10.5pt;font-weight:800;margin-bottom:1.5mm">Inversión de la integración</h3>
+      <p style="font-size:8.5pt"><b>A definir.</b> Depende de cómo esté armada tu plataforma y de cómo prefieras cobrar el servicio a las inmobiliarias.</p>
+    </div>
+    <div class="c">
+      <h3>Próximos pasos</h3>
+      <ul style="margin-top:1.5mm"><li>Te mostramos la demo del pedido.</li><li>Definimos cómo se integra y cómo se cobra.</li><li>Armamos un piloto con algunas inmobiliarias.</li></ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>Contacto: [completar] · Validez: [completar]</span><span>2 / 2</span></div>
+</section>
+
+</body>
+</html>
